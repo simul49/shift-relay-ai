@@ -5,6 +5,7 @@ ShiftRelay helps a production team compare readings with operator notes, check o
 [Deploy with Docker](docs/DEPLOYMENT.md) · [Develop the project](docs/BUILD_GUIDE.md) · [Assistant and emergency help](docs/EMERGENCY_ASSISTANT.md) · [Evaluation exercise](docs/EVALUATION.md)
 
 ![ShiftRelay sign-in page](docs/sign-in.png)
+overview (docs/overview.png)
 
 **In immediate danger, contact local emergency services and your site response team directly. Follow your site plan.** ShiftRelay cannot call anyone, send an alarm, operate machinery, authorize a restart or establish that a location is safe.
 
