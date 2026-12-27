@@ -1,0 +1,26 @@
+# Docker Compose 2.24+ merges this file with compose.yaml.
+services:
+  app:
+    ports: !reset []
+    environment:
+      RELAY_PUBLIC_ORIGIN: https://${RELAY_DOMAIN:?Configure your domain first}
+  gateway:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      RELAY_DOMAIN: ${RELAY_DOMAIN:?Configure your domain first}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_state:/data
+      - caddy_config:/config
+    networks: [edge]
+    depends_on:
+      app:
+        condition: service_healthy
+volumes:
+  caddy_state:
+  caddy_config:

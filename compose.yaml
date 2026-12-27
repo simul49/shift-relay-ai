@@ -1,0 +1,90 @@
+name: shiftrelay
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: shiftrelay
+      POSTGRES_USER: relay_admin
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_admin_password
+    secrets: [postgres_admin_password, postgres_password]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U shiftrelay -d shiftrelay"]
+      interval: 4s
+      timeout: 4s
+      retries: 20
+    volumes:
+      - account_data:/var/lib/postgresql/data
+      - ./deploy/init-app.sql:/docker-entrypoint-initdb.d/10-app.sql:ro
+    networks: [private]
+  mqtt:
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "/opt/relay/mqtt-start.sh"]
+    volumes:
+      - ./deploy/mosquitto.conf:/opt/relay/mosquitto.conf:ro
+      - ./deploy/mqtt-start.sh:/opt/relay/mqtt-start.sh:ro
+      - ./deploy/acl:/opt/relay/acl:ro
+    tmpfs: [/run/broker]
+    secrets: [mqtt_reader_password, mqtt_writer_password]
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 1883"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+    networks: [private]
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      RELAY_POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      RELAY_MQTT_HOST: mqtt
+      RELAY_MQTT_USERNAME: reader
+      RELAY_MQTT_PASSWORD_FILE: /run/secrets/mqtt_reader_password
+      RELAY_DEEPSEEK_KEY_FILE: /run/secrets/deepseek_api_key
+      RELAY_DEEPSEEK_MODEL: ${RELAY_DEEPSEEK_MODEL:-deepseek-flash}
+      RELAY_DEEPSEEK_USER_DAILY: ${RELAY_DEEPSEEK_USER_DAILY:-25}
+      RELAY_DEEPSEEK_TOTAL_DAILY: ${RELAY_DEEPSEEK_TOTAL_DAILY:-200}
+      RELAY_REGISTRATION_OPEN: ${RELAY_REGISTRATION_OPEN:-true}
+      RELAY_SESSION_HOURS: ${RELAY_SESSION_HOURS:-24}
+      RELAY_DEMO: "false"
+      RELAY_STALE_MINUTES: ${RELAY_STALE_MINUTES:-60}
+      RELAY_SITE_CONTACT: ${RELAY_SITE_CONTACT:-}
+    secrets: [postgres_password, mqtt_reader_password, deepseek_api_key]
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:${APP_PORT:-8210}:8210"
+    healthcheck:
+      test: ["CMD", "/app/.venv/bin/python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8210/api/ready',timeout=3)"]
+      interval: 10s
+      start_period: 10s
+      timeout: 5s
+      retries: 6
+    networks: [private,edge]
+    depends_on:
+      db:
+        condition: service_healthy
+      mqtt:
+        condition: service_healthy
+volumes:
+  account_data:
+networks:
+  private:
+    internal: true
+  edge:
+secrets:
+  postgres_admin_password:
+    file: ./.secrets/postgres_admin_password
+  postgres_password:
+    file: ./.secrets/postgres_password
+  mqtt_reader_password:
+    file: ./.secrets/mqtt_reader_password
+  mqtt_writer_password:
+    file: ./.secrets/mqtt_writer_password
+  deepseek_api_key:
+    file: ./.secrets/deepseek_api_key

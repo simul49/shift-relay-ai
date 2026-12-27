@@ -1,0 +1,46 @@
+id,language,note,expected_claim,reading,reading_age_min,expected_issue
+EN01,en,Filling is running normally.,running,running,4,clear
+EN02,en,The conveyor is running again.,running,stopped,5,mismatch
+EN03,en,The machine is back online.,running,idle,14,pending
+EN04,en,Line 3 is not running.,stopped,stopped,3,stopped
+EN05,en,Production paused.,idle,idle,2,idle
+EN06,en,Is the belt running?,unknown,running,8,uncertain
+EN07,en,It should be running soon.,unknown,running,1,uncertain
+EN08,en,The line restarted.,running,running,73,stale
+EN09,en,Production is running.,running,,,missing
+EN10,en,Line 4 resumed production.,running,running,5,clear
+EN11,en,Our belt is moving at normal speed.,running,running,3,clear
+EN12,en,Still down.,stopped,running,1,mismatch
+EN13,en,Running again after a reset.,running,running,13,clear
+EN14,en,Machine is in operation.,running,running,7,clear
+EN15,en,The labeler has stopped.,stopped,idle,5,mismatch
+BN01,bn,লাইন ১ স্বাভাবিক চলছে।,running,running,6,clear
+BN02,bn,লাইন ৩ আবার চলছে।,running,stopped,4,mismatch
+BN03,bn,মেশিন চালু হয়েছে।,running,idle,15,pending
+BN04,bn,মেশিন চলছে না।,stopped,stopped,3,stopped
+BN05,bn,লাইন এখন বিরতিতে আছে।,idle,idle,4,idle
+BN06,bn,লাইন কি চলছে?,unknown,running,7,uncertain
+BN07,bn,হয়তো লাইন চলছে।,unknown,running,2,uncertain
+BN08,bn,উৎপাদন শুরু হয়েছে।,running,running,90,stale
+BN09,bn,মেশিন চালু আছে।,running,,,missing
+BN10,bn,লাইন ২ এখন চলছে।,running,running,3,clear
+BN11,bn,বেল্টটি স্বাভাবিক গতিতে ঘুরছে।,running,running,4,clear
+BN12,bn,লাইনটি থেমে গেছে।,stopped,running,6,mismatch
+BN13,bn,লাইন ৪ পুনরায় চালু হয়েছে।,running,running,12,clear
+BN14,bn,উৎপাদন চলছে।,running,running,7,clear
+BN15,bn,মেশিন বন্ধ আছে।,stopped,idle,6,mismatch
+ZH01,zh,三号线运行正常。,running,running,4,clear
+ZH02,zh,机器已恢复运行。,running,stopped,5,mismatch
+ZH03,zh,生产线已经启动，正在运行。,running,idle,12,pending
+ZH04,zh,传送带已经停机。,stopped,stopped,2,stopped
+ZH05,zh,设备正在待机。,idle,idle,1,idle
+ZH06,zh,请问机器在运行吗？,unknown,running,3,uncertain
+ZH07,zh,设备可能已经恢复生产。,unknown,running,3,uncertain
+ZH08,zh,三号线已重新启动。,running,running,69,stale
+ZH09,zh,目前正常运转。,running,,,missing
+ZH10,zh,四号线恢复生产。,running,running,5,clear
+ZH11,zh,皮带以正常速度转动。,running,running,2,clear
+ZH12,zh,设备停止运行。,stopped,running,3,mismatch
+ZH13,zh,一号线运行中。,running,running,11,clear
+ZH14,zh,设备已开机。,running,running,1,clear
+ZH15,zh,二号线已停止。,stopped,idle,3,mismatch

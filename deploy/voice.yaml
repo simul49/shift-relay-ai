@@ -1,0 +1,31 @@
+# Optional local Whisper inference. Only the provisioner writes to the model volume.
+services:
+  speech:
+    build:
+      context: .
+      target: voice
+    command: ["/app/.venv/bin/python", "-m", "scripts.download_voice"]
+    volumes:
+      - speech_data:/app/models
+    networks: [edge]
+    restart: "no"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+  app:
+    build:
+      context: .
+      target: voice
+    environment:
+      RELAY_VOICE: "true"
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - speech_data:/app/models:ro
+    depends_on:
+      speech:
+        condition: service_completed_successfully
+volumes:
+  speech_data:

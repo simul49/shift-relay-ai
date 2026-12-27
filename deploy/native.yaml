@@ -1,0 +1,6 @@
+# Optional local host gateway for native app development and integration tests.
+services:
+  mqtt:
+    ports:
+      - "127.0.0.1:${MQTT_PORT:-18883}:1883"
+    networks: [private,edge]

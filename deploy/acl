@@ -1,0 +1,7 @@
+user reader
+topic read shiftrelay/+/lines/+/status
+topic read shiftrelay/+/lines/+/hazard
+
+user gateway
+topic write shiftrelay/+/lines/+/status
+topic write shiftrelay/+/lines/+/hazard
