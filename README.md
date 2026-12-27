@@ -4,8 +4,15 @@ ShiftRelay helps a production team compare readings with operator notes, check o
 
 [Deploy with Docker](docs/DEPLOYMENT.md) · [Develop the project](docs/BUILD_GUIDE.md) · [Assistant and emergency help](docs/EMERGENCY_ASSISTANT.md) · [Evaluation exercise](docs/EVALUATION.md)
 
+## 📸 Project Screenshots
+
+### Sign-in Page
+
 ![ShiftRelay sign-in page](docs/sign-in.png)
-overview (docs/overview.png)
+
+### Dashboard Overview
+
+![ShiftRelay dashboard overview](docs/overview.png)
 
 **In immediate danger, contact local emergency services and your site response team directly. Follow your site plan.** ShiftRelay cannot call anyone, send an alarm, operate machinery, authorize a restart or establish that a location is safe.
 
@@ -62,8 +69,6 @@ The default model is `deepseek-flash`. Requests can incur charges. The default d
 See [gateway setup and test messages](docs/DEPLOYMENT.md#connect-a-gateway). The app subscribes to observations only.
 
 ## Try the practice floor
-
-![Practice overview with four lines and two review flags](docs/overview.png)
 
 1. Open **Line 03**. A Bangla note reports that the line is running. A later reading reports a stop. Check both timestamps and leave a follow-up for the next operator.
 2. Review the idle labeling line. In **Assistant**, compare “Which lines are down?” with “What did the operators say?”.
